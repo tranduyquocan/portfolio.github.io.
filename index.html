@@ -88,7 +88,7 @@ html.dark .tx,html.dark .tx *{color:#f0c866!important}html.dark .cv>svg.spin{ani
 document.documentElement.classList.add('js');
 const deferredImages=document.querySelectorAll('img[data-src]');
 if('IntersectionObserver' in window){
- const imageObserver=new IntersectionObserver((entries,observer)=>entries.forEach(entry=>{if(!entry.isIntersecting)return;const image=entry.target;image.decoding='async';image.loading='eager';image.src=image.dataset.src;image.removeAttribute('data-src');observer.unobserve(image)}),{rootMargin:'150px 0px'});
+ const imageObserver=new IntersectionObserver((entries,observer)=>entries.forEach(entry=>{if(!entry.isIntersecting)return;const image=entry.target;image.decoding='async';image.loading='eager';image.fetchPriority='low';image.src=image.dataset.src;image.removeAttribute('data-src');observer.unobserve(image)}),{rootMargin:'150px 0px'});
  deferredImages.forEach(image=>imageObserver.observe(image));
 }else deferredImages.forEach(image=>{image.src=image.dataset.src;image.removeAttribute('data-src')});
 function place(){if(innerWidth<=700)return;const cards=[...document.querySelectorAll('.stage')].flatMap(s=>{const p=s.querySelector('.phone'),m=p.offsetLeft+p.offsetWidth/2;return [...s.querySelectorAll('.card')].map(c=>[c,m-c.offsetLeft-c.offsetWidth/2])});cards.forEach(([c,x])=>c.style.setProperty('--x',x+'px'))}
